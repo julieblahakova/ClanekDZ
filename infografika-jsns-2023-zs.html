@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediální výchova na ZŠ očima ředitelů a učitelů (2023)</title>
+</head>
+<body style="margin:0;background:#fff">
+<!-- Pro index.html zkopírujte vše od tohoto komentáře po KONEC INFOGRAFIKY -->
+<section id="mvzs">
+<style>
+#mvzs{box-sizing:border-box;max-width:600px;margin:auto;padding:16px;background:#fff;color:#17213a;font:16px/1.45 system-ui,sans-serif}
+#mvzs *{box-sizing:border-box}
+#mvzs h2{font:700 1.4rem/1.2 Georgia,serif;margin:0 0 6px}
+#mvzs p{margin:6px 0}
+#mvzs .n{color:#5b6478;font-size:.85rem}
+#mvzs .N{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#mvzs .N span{border:1px solid #d9dde7;border-left:5px solid #2563d9;padding:5px 12px;font-size:.9rem}
+#mvzs .N span+span{border-left-color:#f08c00}
+#mvzs .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px;margin:14px 0}
+#mvzs button{font:inherit;font-size:.85rem;background:#fff;color:#17213a;border:1px solid #d9dde7;padding:8px 6px;cursor:pointer}
+#mvzs button[aria-pressed=true]{background:#17213a;color:#fff}
+#mvzs button:focus-visible{outline:3px solid #2563d9;outline-offset:2px}
+#mvzs h3{font:700 1.05rem/1.3 Georgia,serif;margin:8px 0}
+#mvzs .item{margin:14px 0;font-size:.9rem}
+#mvzs .row{display:flex;align-items:center;gap:8px;margin-top:3px}
+#mvzs .track{flex:1}
+#mvzs .bar{height:14px;background:#2563d9;transition:width .5s}
+#mvzs .row.u .bar{background:#f08c00}
+#mvzs b{width:3.2em;text-align:right;font-size:.85rem}
+#mvzs .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mvzs footer{border-top:2px solid #17213a;margin-top:18px;padding-top:8px}
+@media(prefers-reduced-motion:reduce){#mvzs .bar{transition:none}}
+</style>
+<h2>Ředitelé i učitelé se shodují: mediální výchově by nejvíc pomohla metodická podpora</h2>
+<p class="n">Výzkum JSNS / STEM 2023, pouze základní školy.</p>
+<div class="N"><span>Ředitelé (n = <strong>165</strong>)</span><span>Učitelé (n = <strong>372</strong>)</span></div>
+<div class="tabs"></div>
+<div aria-live="polite">
+<h3></h3>
+<div class="chart"></div>
+<p class="n note"></p>
+</div>
+<footer class="n">Zdroj: Výzkum JSNS / STEM, 2023 – data pouze pro ZŠ.</footer>
+<script>
+(function(){
+const data=[
+["Jak důležitá je mediální výchova?","Za jak důležitou považujete mediální výchovu?",[["Velmi důležitou",36,42],["Spíše důležitou",52,48],["Ani důležitou, ani nedůležitou",11,9]],"Zbývající odpovědi (spíše a zcela nedůležitou) tvoří jen několik procent."],
+["Jakou formou by se měla učit?","Jak by se mediální výchova měla vyučovat?",[["Povinně jako průřezové téma",47,50],["Jednorázové akce (projekty, besedy)",40,33],["Povinně jako součást jednoho předmětu",16,15],["Volitelný předmět nebo seminář",16,13],["Povinný samostatný předmět",6,11],["Neměla by se vyučovat vůbec",0,1]],"Bylo možné vybrat více odpovědí."],
+["Co by pomohlo ji učit lépe?","Co by nejvíce pomohlo lepší výuce na vaší škole?",[["Metodická podpora učitelů",62,60],["Peníze na experty, hosty a besedy",46,45],["Více času ve výuce",41,46],["Dost kvalifikovaných učitelů",41,44],["Větší ochota a nadšení učitelů",30,32],["Peníze na motivaci učitelů",20,26],["Lepší technické zázemí",18,23]],"Bylo možné vybrat více odpovědí. Za učitele odpovídali jen ti, kdo se mediální výchově ve výuce věnují, proto jich je méně než uvedený celkový počet."],
+["Kdo určuje, co a jak se učí?","Jak se mediální výchova na vaší škole vyučuje?",[["Každý učitel podle vlastního plánu",79,78],["Podle jednotné koncepce",18,14],["Jinak",4,8]],"Odpovídali jen ředitelé škol, kde se mediální výchova učí, a učitelé, kteří se jí věnují. Součty se mohou lišit od 100 % kvůli zaokrouhlení."],
+["Jak si učitelé věří ve výuce mediální výchovy?","Jak učitelé hodnotí své kompetence k výuce mediální výchovy?",[["Profík",null,2],["Pokročilý",null,17],["Mírně pokročilý",null,53],["Začátečník",null,28],["Začátečníci mezi učiteli 1. stupně",null,47],["Začátečníci mezi učiteli 2. stupně",null,18],["Začátečníci mezi učiteli obou stupňů",null,17]],"Jen učitelé, ředitelé na tuto otázku neodpovídali. Zahrnuti jsou ti, kdo se mediální výchově nebo jejím tématům ve výuce věnují."]];
+const root=document.getElementById("mvzs"),q=s=>root.querySelector(s),tabs=q(".tabs");
+tabs.innerHTML=data.map(d=>`<button type="button">${d[0]}</button>`).join("");
+const row=(who,v)=>`<div class="row ${who=="Učitelé"?"u":""}"><span class="sr">${who}:</span><div class="track"><div class="bar" data-w="${v}"></div></div><b>${v} %</b></div>`;
+function draw(k){
+ const d=data[k];
+ q("h3").textContent=d[1];
+ q(".chart").innerHTML=d[2].map(x=>`<div class="item">${x[0]}${x[1]===null?"":row("Ředitelé",x[1])}${row("Učitelé",x[2])}</div>`).join("");
+ q(".note").textContent=(d[2][0][1]===null?"Oranžová: učitelé. ":"Modrá: ředitelé, oranžová: učitelé. ")+d[3];
+ root.querySelectorAll(".bar").forEach(b=>b.style.width=b.dataset.w+"%");
+ [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",i==k));
+}
+[...tabs.children].forEach((b,i)=>b.onclick=()=>draw(i));
+draw(0);
+})();
+</script>
+</section>
+<!-- KONEC INFOGRAFIKY -->
+</body>
+</html>

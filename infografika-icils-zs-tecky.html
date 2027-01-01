@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digitální dovednosti žáků ZŠ (ICILS 2013 a 2023)</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17213a;--mut:#5b6478;--line:#d9dde7;--l0:#b3142f;--l1:#f08c00;--l2:#00897b;--l3:#2563d9;--l4:#7b2cbf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:20px 16px}
+h1,h2{font-family:Georgia,serif;line-height:1.2;margin:0 0 10px}
+h1{font-size:1.7rem}h2{font-size:1.15rem;margin-top:30px;border-top:2px solid var(--ink);padding-top:14px}
+button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);padding:7px 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--l3);outline-offset:2px}
+#big{font:700 1.3rem/1.35 Georgia,serif;margin:16px 0;min-height:2.7em}
+#dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:400px}
+#dots i{cursor:pointer;aspect-ratio:1;border-radius:50%;transition:background .4s}
+#leg{display:grid;gap:4px;margin:16px 0}
+#leg button{text-align:left;padding:8px 10px}
+#desc{border-left:5px solid var(--l3);padding:4px 0 4px 12px;min-height:6em}
+#leg button[aria-pressed=true] i{outline:2px solid var(--bg)}
+#leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.b{display:flex;align-items:center;gap:10px;margin:7px 0}
+.b span:first-child{width:130px;flex:none}
+.b div{height:18px;background:var(--mut)}
+small,.n{color:var(--mut);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#dots{max-width:230px;gap:4px;margin:0 auto}
+h1{font-size:1.35rem}#big{font-size:1.05rem;margin:8px 0;text-align:center;min-height:0}
+#leg{grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 8px}
+#leg button{text-align:center;padding:5px 2px;font-size:.8rem;line-height:1.3}
+#leg i{display:block;margin:0 auto 3px}
+#desc{min-height:5.5em;margin:0;font-size:.95rem}
+.n{margin:4px 0}
+.b span:first-child{width:180px;font-size:.85rem}
+#tip{position:fixed;background:var(--ink);color:var(--bg);padding:4px 8px;font-size:.8rem;white-space:nowrap;pointer-events:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Digitální gramotnost žáků druhého stupně základních škol</h1>
+<p class="n">Podle testování žáků 8. ročníků v šetření ICILS.</p>
+<p>Představte si 100 žáků ZŠ. Jedna tečka je jeden z nich.</p>
+<div id="years"><button data-y="2013">2013</button> <button data-y="2023">2023</button></div>
+<p id="big" aria-live="polite"></p>
+<div id="dots" aria-hidden="true"></div>
+<p class="n">Najetím myší na tečku uvidíte náhled úrovně, klepnutím zobrazíte její popis.</p>
+<div id="leg"></div>
+<p id="desc" aria-live="polite"></p>
+<p><small>Zdroj: ČŠI, Národní zpráva ICILS 2023 (obr. 2.16). V roce 2018 se ČR neúčastnila. Počty teček vycházejí ze zaokrouhlených podílů.</small></p>
+<div id="tip" hidden></div>
+</main>
+<script>
+const data={2013:[2,15,51,30,2],2023:[6,24,49,20,1]};
+const lab=["Pod úrovní 1","Úroveň 1","Úroveň 2 (základní)","Úroveň 3","Úroveň 4"];
+const info=[
+["pod 407 bodů","Potřebují výslovné a podrobné pokyny i k jednoduchým úkolům, jako je najít informaci nebo něco sdělit v digitálním prostředí."],
+["407–492 bodů","Ovládají základy a chápou počítač jako nástroj na jednoduché úkoly. Běžné vyhledávání a komunikaci zvládají pod přímým vedením."],
+["492–576 bodů","Zvládnou základní, jasně zadané úkoly: informace dohledat a pracovat s nimi. Tato úroveň se považuje za základní."],
+["576–661 bodů","Informace získávají a spravují samostatně."],
+["nad 661 bodů","Vybírají nejdůležitější informace, posuzují jejich užitečnost a důvěryhodnost a upravují obsah tak, aby byl srozumitelný cílovému publiku."]];
+const dots=document.getElementById("dots"),big=document.getElementById("big"),leg=document.getElementById("leg");
+dots.innerHTML="<i></i>".repeat(100);
+leg.innerHTML=lab.map((t,j)=>`<button data-l="${j}"></button>`).join("");
+let year=2023,sel=2;
+function draw(){
+ const d=data[year],c=d.flatMap((n,j)=>Array(n).fill(j));
+ [...dots.children].forEach((e,i)=>{const on=c[i]==sel;e.style.background=`var(--l${c[i]})`;e.style.opacity=on?1:.3;e.onclick=()=>{sel=c[i];draw()};e.onpointerenter=ev=>{if(ev.pointerType!="mouse")return;const t=document.getElementById("tip"),r=e.getBoundingClientRect();t.textContent=`${lab[c[i]]}: ${d[c[i]]} %`;t.hidden=false;t.style.left=Math.max(4,Math.min(r.left+r.width/2-t.offsetWidth/2,innerWidth-t.offsetWidth-4))+"px";t.style.top=r.top-t.offsetHeight-6+"px"};e.onpointerleave=()=>document.getElementById("tip").hidden=true});
+ big.textContent=`V roce ${year} nedosáhlo na základní úroveň ${d[0]+d[1]} žáků ze 100.`;
+ [...leg.children].forEach((b,j)=>{b.innerHTML=`<i style="background:var(--l${j})"></i>${["Pod 1","Úr. 1","Úr. 2","Úr. 3","Úr. 4"][j]}<br><b>${d[j]} %</b>`;b.setAttribute("aria-label",`${lab[j]}: ${d[j]} %`);b.setAttribute("aria-pressed",j==sel)});
+ document.getElementById("desc").style.borderColor=`var(--l${sel})`;document.getElementById("desc").textContent=`${lab[sel]}: ${d[sel]} žáků ze 100, ${info[sel][0]}. ${info[sel][1]}`;
+ document.querySelectorAll("#years button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.y==year));
+}
+document.querySelectorAll("#years button").forEach(b=>b.onclick=()=>{year=+b.dataset.y;draw()});
+[...leg.children].forEach((b,j)=>b.onclick=()=>{sel=j;draw()});
+draw();
+</script>
+</body>
+</html>
